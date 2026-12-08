@@ -1,0 +1,7 @@
+{
+  "name": "حساب‌یار | Hesabyar - Personal & Business Accounting",
+  "description": "Professional personal and small business accounting, expense tracking, debt management, and financial analytics app with Persian and English support.",
+  "request_capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
