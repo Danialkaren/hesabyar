@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">حساب‌یار</string>
+    <string name="app_tagline">مدیریت دقیق مغازه، خانه، زندگی و پس‌انداز</string>
+    <string name="sign_in_with_google">ورود با حساب گوگل</string>
+    <string name="sign_in_privacy_note">اطلاعات شما فقط در حساب شخصی گوگل شما ذخیره می‌شود و با نصب نسخه‌های جدید پاک نمی‌شود.</string>
+    <string name="tab_today">امروز</string>
+    <string name="tab_ledger">تراکنش‌ها</string>
+    <string name="tab_plan">تعهدات</string>
+    <string name="tab_market">استعلام بازار</string>
+    <string name="tab_reports">گزارش و حافظه</string>
+    <string name="action_add_expense">ثبت خرید</string>
+    <string name="action_add_income">ثبت درآمد شب</string>
+    <string name="action_add_savings">واریز پس‌انداز</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_retry">تلاش مجدد</string>
+    <string name="action_sign_out">خروج از حساب</string>
+    <string name="currency_toman">تومان</string>
+    <string name="currency_rial">ریال</string>
+    <string name="error_generic">خطایی رخ داد. لطفاً دوباره تلاش کنید.</string>
+    <string name="cd_app_logo">نشان برنامه حساب‌یار</string>
+    <string name="cd_auth_hero">تصویر مدیریت مالی مغازه و پس‌انداز</string>
+    <string name="cd_back">بازگشت</string>
+    <string name="cd_add_transaction">ثبت تراکنش جدید</string>
+    <string name="cd_delete_item">حذف مورد</string>
+    <string name="cd_edit_item">ویرایش مورد</string>
+    <string name="cd_search">جستجو</string>
+    <string name="cd_clear_search">پاک کردن جستجو</string>
+    <string name="cd_warning">هشدار مالی</string>
+    <string name="cd_export_pdf">ساخت گزارش PDF</string>
+    <string name="cd_share_pdf">اشتراک‌گذاری گزارش PDF</string>
+</resources>

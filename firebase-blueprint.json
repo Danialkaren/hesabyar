@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserBudgetSettings": {
+      "title": "UserBudgetSettings",
+      "description": "Per-user profile, shop metadata, monthly savings goal, and daily budget calculation preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this settings document."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Forward-compatible document schema version for safe app upgrades."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "shopName": {
+          "type": "string",
+          "description": "Optional shop or business name printed on PDF reports."
+        },
+        "currencyUnit": {
+          "type": "string",
+          "enum": ["TOMAN", "RIAL"],
+          "description": "Display currency unit."
+        },
+        "monthlySavingsGoal": {
+          "type": "integer",
+          "description": "Target monthly savings amount in integer currency units."
+        },
+        "warningThresholdPercent": {
+          "type": "integer",
+          "description": "Percentage (50-100) of daily safe budget that triggers a caution banner."
+        },
+        "deductShopFromIncome": {
+          "type": "boolean",
+          "description": "When true, deducts daily shop stock/operating expenses from daily sales income before reserving obligations."
+        },
+        "carryOverEnabled": {
+          "type": "boolean",
+          "description": "When true, displays cumulative month-to-date safe-to-spend carryover prominently."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "schemaVersion",
+        "displayName",
+        "shopName",
+        "currencyUnit",
+        "monthlySavingsGoal",
+        "warningThresholdPercent",
+        "deductShopFromIncome",
+        "carryOverEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyCommitment": {
+      "title": "MonthlyCommitment",
+      "description": "Recurring fixed monthly obligation such as home rent, shop rent, loan installment, or utility.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this commitment."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Schema version for safe future migrations."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable obligation title in Persian."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["HOME_RENT", "SHOP_RENT", "INSTALLMENT", "UTILITY", "OTHER"],
+          "description": "Category of fixed obligation."
+        },
+        "monthlyAmount": {
+          "type": "integer",
+          "description": "Monthly commitment amount as a positive 64-bit integer."
+        },
+        "dueDay": {
+          "type": "integer",
+          "description": "Jalali day of month (1 to 31) when payment is due."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this commitment is currently included in daily reserve calculations."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note about landlord, bank, or installment count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "schemaVersion",
+        "title",
+        "kind",
+        "monthlyAmount",
+        "dueDay",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Individual expense, daily income, or savings deposit recorded with exact integer amount and Jalali/Gregorian date keys.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this transaction."
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Schema version for safe future migrations."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["EXPENSE", "INCOME", "SAVINGS_DEPOSIT"],
+          "description": "Transaction direction."
+        },
+        "bucket": {
+          "type": "string",
+          "enum": ["SHOP", "HOME", "LIFE", "SAVINGS", "FIXED_PAYMENT"],
+          "description": "Financial envelope / ledger area."
+        },
+        "category": {
+          "type": "string",
+          "description": "Detailed sub-category label."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the item purchased or income source."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Exact positive integer amount."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CARD", "CASH", "TRANSFER"],
+          "description": "Payment channel."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Gregorian ISO date key yyyy-MM-dd for range filtering and PDF generation."
+        },
+        "jalaliDate": {
+          "type": "string",
+          "description": "Formatted Jalali date yyyy/MM/dd."
+        },
+        "jalaliMonthKey": {
+          "type": "string",
+          "description": "Formatted Jalali month key yyyy-MM."
+        },
+        "timeText": {
+          "type": "string",
+          "description": "Local 24h time string HH:mm."
+        },
+        "epochMillis": {
+          "type": "integer",
+          "description": "UTC epoch milliseconds for precise ordering within a day."
+        },
+        "quantityNote": {
+          "type": "string",
+          "description": "Optional quantity or weight label."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional memo or invoice reference."
+        },
+        "commitmentId": {
+          "type": "string",
+          "description": "Optional linked MonthlyCommitment document ID for FIXED_PAYMENT records."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "schemaVersion",
+        "type",
+        "bucket",
+        "category",
+        "title",
+        "amount",
+        "paymentMethod",
+        "dateKey",
+        "jalaliDate",
+        "jalaliMonthKey",
+        "timeText",
+        "epochMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserBudgetSettings" },
+      "description": "Private user budget configuration, monthly savings goal, and shop settings."
+    },
+    "/users/{userId}/commitments/{commitmentId}": {
+      "schema": { "$ref": "#/entities/MonthlyCommitment" },
+      "description": "Private subcollection of recurring monthly fixed obligations (home rent, shop rent, installments, utilities)."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "Private subcollection of all daily purchases, income logs, fixed obligation payments, and savings deposits."
+    }
+  }
+}
